@@ -18,7 +18,7 @@ func newLogger() *slog.Logger {
 	return slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: level}))
 }
 
-func CCB() error {
+func run() error {
 	if err := godotenv.Load(); err != nil {
 		return fmt.Errorf("loading .env: %w", err)
 	}
@@ -39,15 +39,12 @@ func CCB() error {
 
 	log.Debug("granted oauth scope", "scope", t.Scope)
 
-	body, err := ccbapi.Call("GET", "individuals", t, &c)
-	if err != nil {
-		return err
-	}
-
-	fmt.Println(string(body)) // or json.Unmarshal if you'd like
-	return nil
+	return DisengagedMembersCSV(t, &c, log, "disengaged_members.csv")
 }
 
 func main() {
-	CCB()
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

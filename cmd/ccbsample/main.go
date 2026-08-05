@@ -39,7 +39,7 @@ func run() error {
 
 	log.Debug("granted oauth scope", "scope", t.Scope)
 
-	return DisengagedMembersCSV(t, &c, log, "disengaged_members.csv")
+	return AttendanceGroupingReportCSV(t, &c, log, EventSearch{RangeType: RangeAll}, "attendance_groupings.csv")
 }
 
 func main() {
